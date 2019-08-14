@@ -75,6 +75,8 @@ public class SerialHandlerTest : MonoBehaviour
     }
 }
 ```
+![log](https://user-images.githubusercontent.com/19573497/62995773-54dd5100-be8c-11e9-81b4-0bc0d30a9e28.png)
+1. In [Example](https://github.com/zimajp/SerialHandlerLib/tree/master/Example), values written to the serial port from Arduino is used in Unity.
 
 
 
