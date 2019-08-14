@@ -24,6 +24,57 @@ This library support to handle serial port in Unity.
 1. Change "Api Compatibility Level" to ".NET standard 2.0".
 ![changesetting](https://user-images.githubusercontent.com/19573497/62995278-09c23e80-be8a-11e9-945c-a2d1cdf4cfd5.png)
 
+## Step. 4 Create a C# script in Unity.
+
+1. For example, create the following script and attach it to a GameObject.
+```C#
+using System;
+using SerialHandlerLib;
+using UnityEngine;
+
+public class SerialHandlerTest : MonoBehaviour
+{
+    private SerialHandler serialHandler;
+
+    void Start()
+    {
+        serialHandler = new SerialHandler();
+        serialHandler.OnDataReceived += OnDataReceived;
+        serialHandler.SendLog += WriteLog;
+        serialHandler.Init("/dev/cu.usbmodem14101", 115200);
+        serialHandler.StartRead();
+    }
+
+    void OnApplicationQuit()
+    {
+        serialHandler.Dispose();
+    }
+
+    void OnDataReceived(string message)
+    {
+        try
+        {
+            Debug.Log(message);
+        }
+        catch (Exception e)
+        {
+            Debug.LogWarning(e.Message);
+        }
+    }
+
+    void WriteLog(string message)
+    {
+        try
+        {
+            Debug.Log(message);
+        }
+        catch (Exception e)
+        {
+            Debug.LogWarning(e.Message);
+        }
+    }
+}
+```
 
 
 
